@@ -1,0 +1,337 @@
+{
+  "name": "Clay Portfolio Demo — Buying Signal Lead Router",
+  "nodes": [
+    {
+      "id": "5b01ce4c-81dc-446a-a48e-685cba65d317",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "clay-buying-signal-demo",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "d96b25b6-9241-4b9b-a1b3-ad0407c528f4"
+    },
+    {
+      "id": "9e75b0d4-5700-44c1-b38e-0a983c4420f2",
+      "name": "Normalize & Validate Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const item = $input.first().json || {};\nlet body = item.body !== undefined ? item.body : item;\n\nif (typeof body === 'string') {\n  try { body = JSON.parse(body); } catch (e) { body = {}; }\n}\n\nif (body && typeof body === 'object' && typeof body.n8n_webhook_payload === 'string') {\n  try { body = JSON.parse(body.n8n_webhook_payload); } catch (e) {}\n} else if (body && typeof body === 'object' && body.n8n_webhook_payload && typeof body.n8n_webhook_payload === 'object') {\n  body = body.n8n_webhook_payload;\n}\n\nif (body && typeof body === 'object' && body.body !== undefined && body.company === undefined) {\n  let inner = body.body;\n  if (typeof inner === 'string') {\n    try { inner = JSON.parse(inner); } catch (e) { inner = {}; }\n  }\n  if (inner && typeof inner === 'object') body = inner;\n}\n\nif (!body || typeof body !== 'object') body = {};\n\nconst scoreNum = Number(body.score);\nconst score = Number.isFinite(scoreNum) ? scoreNum : 0;\nlet tier_code = 'C';\nif (score >= 70) tier_code = 'A';\nelse if (score >= 60) tier_code = 'B';\n\nreturn [{\n  json: {\n    company: body.company == null ? '' : String(body.company),\n    domain: body.domain == null ? '' : String(body.domain),\n    routing_tier: body.routing_tier == null ? '' : String(body.routing_tier),\n    score: score,\n    tier_code: tier_code,\n    received_at: new Date().toISOString()\n  }\n}];"
+      }
+    },
+    {
+      "id": "90aff039-ae19-47e8-a14b-4e75c71b827b",
+      "name": "Route by Tier",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        520,
+        300
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "A",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.tier_code }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "A"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "B",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.tier_code }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "B"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "C",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.tier_code }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "C"
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "79ebe65d-cf24-4127-9fcf-088ba4ea010c",
+      "name": "Tier A — Fast-Track AE",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        800,
+        80
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-route",
+              "name": "route",
+              "value": "Tier A - Fast-Track",
+              "type": "string"
+            },
+            {
+              "id": "a-next",
+              "name": "next_step",
+              "value": "Assign to AE, post Slack alert, enroll in personalized outbound",
+              "type": "string"
+            },
+            {
+              "id": "a-priority",
+              "name": "priority",
+              "value": "high",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "7f73e751-94eb-4bf5-a6b6-cff3529932df",
+      "name": "Return Routing Decision",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        300
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, company: $json.company, domain: $json.domain, score: $json.score, tier_code: $json.tier_code, route: $json.route, priority: $json.priority, next_step: $json.next_step, received_at: $json.received_at } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "2fb1fb40-6162-44cd-bc0e-95d0179f2ad6",
+      "name": "Tier B — Warm Nurture",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        800,
+        300
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b-route",
+              "name": "route",
+              "value": "Tier B - Warm Nurture",
+              "type": "string"
+            },
+            {
+              "id": "b-next",
+              "name": "next_step",
+              "value": "Enroll in automated nurture sequence and monitor hiring signals",
+              "type": "string"
+            },
+            {
+              "id": "b-priority",
+              "name": "priority",
+              "value": "medium",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "19ca5209-4f11-40a9-9193-ee508653a820",
+      "name": "Tier C — Monitor & Log",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        800,
+        520
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c-route",
+              "name": "route",
+              "value": "Tier C - Monitor",
+              "type": "string"
+            },
+            {
+              "id": "c-next",
+              "name": "next_step",
+              "value": "Log to CRM watchlist; re-score on next signal trigger",
+              "type": "string"
+            },
+            {
+              "id": "c-priority",
+              "name": "priority",
+              "value": "low",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Normalize & Validate Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize & Validate Payload": {
+      "main": [
+        [
+          {
+            "node": "Route by Tier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Tier": {
+      "main": [
+        [
+          {
+            "node": "Tier A — Fast-Track AE",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tier B — Warm Nurture",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tier C — Monitor & Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tier A — Fast-Track AE": {
+      "main": [
+        [
+          {
+            "node": "Return Routing Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tier B — Warm Nurture": {
+      "main": [
+        [
+          {
+            "node": "Return Routing Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tier C — Monitor & Log": {
+      "main": [
+        [
+          {
+            "node": "Return Routing Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Berlin"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

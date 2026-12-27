@@ -1,0 +1,183 @@
+{
+  "source_table": "01_Buying_Signal_Lead_Scoring",
+  "source_column": "n8n_webhook_payload",
+  "clay_table": "https://app.clay.com/workspaces/1458076/workbooks/wb_0tqpflrXwngAt8h3EJ9/tables/t_0tqpfp6oV3aPzCkQk7b/views/gv_0tqpfp7yZDD6ovJtCE8",
+  "summary": {
+    "total": 25,
+    "tier_a": 9,
+    "tier_b": 4,
+    "tier_c": 12
+  },
+  "quick_test_samples": [
+    {
+      "company": "Huzzle.com",
+      "domain": "huzzle.com",
+      "routing_tier": "Tier A - Fast-Track (AE + n8n)",
+      "score": "100"
+    },
+    {
+      "company": "n8n",
+      "domain": "n8n.io",
+      "routing_tier": "Tier B - Warm Nurture",
+      "score": "60"
+    },
+    {
+      "company": "Computrabajo",
+      "domain": "computrabajo.com",
+      "routing_tier": "Tier C - Monitor",
+      "score": "30"
+    }
+  ],
+  "payloads": [
+    {
+      "company": "Computrabajo",
+      "domain": "computrabajo.com",
+      "routing_tier": "Tier C - Monitor",
+      "score": "30"
+    },
+    {
+      "company": "JobLeads",
+      "domain": "jobleads.com",
+      "routing_tier": "Tier C - Monitor",
+      "score": "30"
+    },
+    {
+      "company": "n8n",
+      "domain": "n8n.io",
+      "routing_tier": "Tier B - Warm Nurture",
+      "score": "60"
+    },
+    {
+      "company": "Blockchain.com",
+      "domain": "blockchain.com",
+      "routing_tier": "Tier A - Fast-Track (AE + n8n)",
+      "score": "70"
+    },
+    {
+      "company": "Huzzle.com",
+      "domain": "huzzle.com",
+      "routing_tier": "Tier A - Fast-Track (AE + n8n)",
+      "score": "100"
+    },
+    {
+      "company": "Prolific",
+      "domain": "prolific.com",
+      "routing_tier": "Tier C - Monitor",
+      "score": "30"
+    },
+    {
+      "company": "JOIN",
+      "domain": "",
+      "routing_tier": "Tier C - Monitor",
+      "score": "30"
+    },
+    {
+      "company": "hackajob",
+      "domain": "hackajob.com",
+      "routing_tier": "Tier B - Warm Nurture",
+      "score": "60"
+    },
+    {
+      "company": "Gorillas",
+      "domain": "gorillas.io",
+      "routing_tier": "Tier C - Monitor",
+      "score": "30"
+    },
+    {
+      "company": "Jobs via eFinancialCareers",
+      "domain": "efinancialcareers.com",
+      "routing_tier": "Tier A - Fast-Track (AE + n8n)",
+      "score": "70"
+    },
+    {
+      "company": "Ecosia",
+      "domain": "ecosia.org",
+      "routing_tier": "Tier C - Monitor",
+      "score": "30"
+    },
+    {
+      "company": "PortSwigger",
+      "domain": "portswigger.net",
+      "routing_tier": "Tier C - Monitor",
+      "score": "30"
+    },
+    {
+      "company": "Rocket Internet SE",
+      "domain": "rocket-internet.com",
+      "routing_tier": "Tier C - Monitor",
+      "score": "30"
+    },
+    {
+      "company": "Robusta Technology Group (RTG)",
+      "domain": "robustagroup.com",
+      "routing_tier": "Tier A - Fast-Track (AE + n8n)",
+      "score": "70"
+    },
+    {
+      "company": "M3",
+      "domain": "m3.com",
+      "routing_tier": "Tier A - Fast-Track (AE + n8n)",
+      "score": "70"
+    },
+    {
+      "company": "Remobi",
+      "domain": "remobi.co",
+      "routing_tier": "Tier C - Monitor",
+      "score": "30"
+    },
+    {
+      "company": "CV-Library",
+      "domain": "cv-library.co.uk",
+      "routing_tier": "Tier C - Monitor",
+      "score": "30"
+    },
+    {
+      "company": "Framer",
+      "domain": "framer.link",
+      "routing_tier": "Tier A - Fast-Track (AE + n8n)",
+      "score": "100"
+    },
+    {
+      "company": "Cognism",
+      "domain": "cognism.com",
+      "routing_tier": "Tier C - Monitor",
+      "score": "30"
+    },
+    {
+      "company": "Shipsy",
+      "domain": "shipsy.ai",
+      "routing_tier": "Tier A - Fast-Track (AE + n8n)",
+      "score": "70"
+    },
+    {
+      "company": "Ultralytics",
+      "domain": "ultralytics.com",
+      "routing_tier": "Tier A - Fast-Track (AE + n8n)",
+      "score": "100"
+    },
+    {
+      "company": "Matillion",
+      "domain": "maia.ai",
+      "routing_tier": "Tier C - Monitor",
+      "score": "30"
+    },
+    {
+      "company": "Kovai.co",
+      "domain": "kovai.co",
+      "routing_tier": "Tier A - Fast-Track (AE + n8n)",
+      "score": "70"
+    },
+    {
+      "company": "Begun",
+      "domain": "begun.com",
+      "routing_tier": "Tier B - Warm Nurture",
+      "score": "60"
+    },
+    {
+      "company": "UniAcco",
+      "domain": "uniacco.com",
+      "routing_tier": "Tier B - Warm Nurture",
+      "score": "60"
+    }
+  ]
+}
