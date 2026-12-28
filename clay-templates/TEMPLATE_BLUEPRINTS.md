@@ -120,7 +120,7 @@ Result: **6 High** accounts got a draft, **14 Standard** accounts were skipped, 
 
 ## 03 · Competitor Intelligence Tracker
 
-File: [`03_competitor_intelligence_tracker.csv`](03_competitor_intelligence_tracker.csv) · 20 rows · Live table: [03_Competitor_Intelligence_Tracker](https://app.clay.com/workspaces/1458076/workbooks/wb_0tqpgx043KVaDVcw4hx)
+File: [`03_competitor_intelligence_tracker.csv`](03_competitor_intelligence_tracker.csv) · 20 rows · Live table: [03_Competitor_Intelligence_Tracker]https://app.clay.com/workspaces/1458076/workbooks/wb_0tqpflrXwngAt8h3EJ9/tables/t_0tqpgx043KVaDVcw4hx/views/gv_0tqpgx1x5NEMNYggMet)
 
 **Source:** Clay Find Companies — mid-market software companies, US / UK / Germany.
 
